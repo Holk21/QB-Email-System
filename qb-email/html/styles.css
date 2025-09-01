@@ -1,0 +1,77 @@
+html, body { background: transparent !important; }
+:root {
+  --bg: #0f172a;
+  --muted: #1f2937;
+  --text: #e5e7eb;
+  --subtle: #94a3b8;
+  --accent: #4f46e5;
+}
+* { box-sizing: border-box; }
+body { margin:0;  color:var(--text); font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial;}
+.hidden { display:none !important; }
+
+.panel { display:flex; height:100vh; }
+.sidebar { width:260px; background:#111827; padding:16px; display:flex; flex-direction:column; gap:12px; }
+.title { font-size:18px; font-weight:700; }
+.btn { border:none; padding:10px 12px; border-radius:10px; cursor:pointer; color:var(--text); background:#374151; }
+.btn.accent { background:var(--accent); }
+.btn.secondary { background:#374151; }
+.nav { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.nav li { padding:8px 6px; border-radius:8px; cursor:pointer; }
+.nav li.active { background:#1f2937; font-weight:700; }
+.nav li.disabled { opacity:.5; pointer-events:none; }
+.nav li.settings { margin-top:20px; }
+main { flex:1; display:flex; }
+.view { display:flex; width:100%; }
+#inboxView { }
+.list { width:34%; border-right:1px solid #374151; overflow:auto; }
+.reader { flex:1; padding:24px; }
+.card { background:#111827; padding:16px; border-radius:12px; margin:12px 12px 0 12px; }
+.cardTitle { font-weight:600; margin-bottom:10px; }
+.emailItem { background:#111827; border-radius:12px; margin:8px; padding:12px; cursor:pointer; border:1px solid transparent; }
+.emailItem.active { border-color: var(--accent); }
+.emailHeader { display:flex; justify-content:space-between; font-weight:600; }
+.emailSubject { font-weight:700; margin-top:4px; }
+.emailSnippet { color:var(--subtle); font-size:12px; }
+.empty { height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; color:#94a3b8; gap:8px; }
+.mailIcon { font-size:48px; }
+
+/* Auth */
+.auth { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.5); }
+.authCard { width:420px; background:#111827; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+.authTitle { font-size:22px; font-weight:800; margin-bottom:6px; }
+.auth input, .card input, .card textarea, textarea, input { background:#1f2937; border:1px solid #374151; color:var(--text); border-radius:10px; padding:10px; }
+.alt { font-size:12px; color:#94a3b8; }
+.alt span { color:var(--text); cursor:pointer; }
+
+/* Modal */
+.modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.5); }
+.modalCard { width:600px; background:#111827; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+.modalTitle { font-size:18px; font-weight:700; margin-bottom:4px; }
+
+/* Settings */
+.viewTitle { font-size:20px; font-weight:800; margin:8px 12px; }
+.tabs { display:flex; gap:8px; margin:6px 12px; flex-wrap:wrap; }
+.tab { border:none; background:#1f2937; color:var(--text); padding:8px 12px; border-radius:10px; cursor:pointer; }
+.tab.active { background:var(--accent); }
+.tabBody { margin:0 12px; }
+.swatches { display:flex; gap:8px; flex-wrap:wrap; }
+.swatches .sw { width:36px; height:36px; border-radius:50%; border:2px solid #ffffff22; cursor:pointer; }
+.row { display:flex; align-items:center; gap:8px; margin-top:8px; }
+.actions { display:flex; gap:8px; margin-top:10px; }
+.grid { display:grid; grid-template-columns:1fr; gap:12px; }
+@media(min-width: 900px){ .grid { grid-template-columns:1fr 1fr; } }
+.chips { display:flex; gap:8px; flex-wrap:wrap; }
+.chips .chip { background:#1f2937; padding:6px 10px; border-radius:999px; }
+.stack { display:flex; flex-direction:column; gap:8px; }
+
+
+/* Visibility gate: force-hide everything while data-visible="0" */
+:root[data-visible="0"] #app,
+:root[data-visible="0"] #auth,
+:root[data-visible="0"] #compose { display: none !important; }
+
+/* Close button */
+.closeBtn { position: absolute; top: 12px; right: 12px; z-index: 50; background:#1f2937; color:#e5e7eb; border:none; 
+  width:36px; height:36px; border-radius:10px; cursor:pointer; font-size:18px; line-height:1; }
+.closeBtn:hover { filter: brightness(1.1); }

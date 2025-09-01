@@ -1,0 +1,61 @@
+-- QBCore Email System SQL
+CREATE TABLE IF NOT EXISTS email_accounts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  citizenid VARCHAR(50) NOT NULL UNIQUE,
+  address VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(128) NOT NULL,
+  salt VARCHAR(32) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS email_sessions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  citizenid VARCHAR(50) NOT NULL,
+  session_token VARCHAR(64) NOT NULL UNIQUE,
+  expires_at TIMESTAMP NOT NULL,
+  INDEX(citizenid)
+);
+
+CREATE TABLE IF NOT EXISTS player_emails (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sender_identifier VARCHAR(50) NOT NULL,
+  receiver_identifier VARCHAR(50) NOT NULL,
+  subject VARCHAR(255) NOT NULL,
+  message LONGTEXT NOT NULL,
+  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  is_read TINYINT(1) DEFAULT 0,
+  is_deleted_receiver TINYINT(1) DEFAULT 0,
+  is_deleted_sender TINYINT(1) DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS email_preferences (
+  citizenid VARCHAR(50) PRIMARY KEY,
+  accent VARCHAR(16) NOT NULL DEFAULT '#4f46e5',
+  notify TINYINT(1) NOT NULL DEFAULT 1,
+  signature LONGTEXT NOT NULL DEFAULT 'Regards,\nUser',
+  display_name VARCHAR(120) NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS email_labels (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  citizenid VARCHAR(50) NOT NULL,
+  name VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS email_filters (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  citizenid VARCHAR(50) NOT NULL,
+  match_text VARCHAR(255) NOT NULL,
+  action_text VARCHAR(255) NOT NULL
+);
+
+
+-- Drafts table
+CREATE TABLE IF NOT EXISTS email_drafts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sender_identifier VARCHAR(50) NOT NULL,
+  to_address VARCHAR(120) DEFAULT NULL,
+  subject VARCHAR(255) DEFAULT NULL,
+  body LONGTEXT DEFAULT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

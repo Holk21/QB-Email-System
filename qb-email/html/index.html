@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>qb-email</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="background: transparent;">
+  <div id="app" class="hidden" class="hidden">
+    <div id="panel" class="panel">
+      <button id="closePanel" class="closeBtn" title="Close">✕</button>
+      <aside class="sidebar">
+        <h2 class="title">Mailbox</h2>
+        <button id="composeBtn" class="btn accent">+ Compose</button>
+        <ul class="nav">
+          <li data-view="inbox" class="active">Inbox</li>
+          <li data-view="sent">Sent</li>
+          <li data-view="drafts">Drafts</li>
+          <li data-view="trash">Deleted</li>
+          <li data-view="settings" class="settings">⚙ Settings</li>
+          <li id="logoutBtn">Logout</li>
+        </ul>
+      </aside>
+
+      <main id="main">
+        <section id="inboxView" class="view">
+          <div id="list" class="list"></div>
+          <div id="reader" class="reader">
+            <div class="empty">
+              <div class="mailIcon">✉</div>
+              <div>Select an email to read</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden">
+          <h2 class="viewTitle">Settings</h2>
+          <div class="tabs">
+            <button data-tab="appearance" class="tab active">Appearance</button>
+            <button data-tab="notifications" class="tab">Notifications</button>
+            <button data-tab="signature" class="tab">Signature</button>
+            <button data-tab="account" class="tab">Account</button>
+            <button data-tab="labels" class="tab">Labels</button>
+            <button data-tab="filters" class="tab">Filters</button>
+          </div>
+
+          <div id="tab-appearance" class="tabBody">
+            <div class="card">
+              <div class="cardTitle">Theme color</div>
+              <div class="swatches" id="swatches"></div>
+            </div>
+          </div>
+
+          <div id="tab-notifications" class="tabBody hidden">
+            <div class="card">
+              <div class="cardTitle">Notifications</div>
+              <label class="row"><input type="checkbox" id="notifyToggle"> Enable new email popups</label>
+            </div>
+          </div>
+
+          <div id="tab-signature" class="tabBody hidden">
+            <div class="card">
+              <div class="cardTitle">Signature</div>
+              <textarea id="signatureInput" rows="8"></textarea>
+              <div class="actions">
+                <button id="saveSignature" class="btn accent">Save</button>
+                <button data-view="inbox" class="btn secondary backToInbox">Back to Inbox</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-account" class="tabBody hidden">
+            <div class="grid">
+              <div class="card">
+                <div class="cardTitle">Profile</div>
+                <input id="displayName" placeholder="Display name"/>
+                <input id="addressField" placeholder="Email address"/>
+                <button id="saveAccount" class="btn accent">Save</button>
+              </div>
+              <div class="card">
+                <div class="cardTitle">Security</div>
+                <input type="password" placeholder="Current password" />
+                <input type="password" placeholder="New password" />
+                <input type="password" placeholder="Confirm new password" />
+                <button class="btn accent">Change Password</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-labels" class="tabBody hidden">
+            <div class="card">
+              <div class="cardTitle">Labels</div>
+              <div id="labels" class="chips"></div>
+              <div class="row">
+                <input id="newLabel" placeholder="New label" />
+                <button id="addLabel" class="btn accent">Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-filters" class="tabBody hidden">
+            <div class="card">
+              <div class="cardTitle">Filters</div>
+              <div id="filters" class="stack"></div>
+              <div class="grid">
+                <input id="matchInput" placeholder="Match (e.g. subject contains 'invoice')" />
+                <input id="actionInput" placeholder="Action (e.g. apply label Invoices)" />
+              </div>
+              <button id="addFilter" class="btn accent">Add Filter</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Login/Register overlay -->
+  <div id="auth" class="auth hidden">
+    <div class="authCard">
+      <div class="authTitle">Login</div>
+      <input id="authAddress" placeholder="yourname@citymail" />
+      <input id="authPassword" type="password" placeholder="Password" />
+      <button id="authSubmit" class="btn accent">Login</button>
+      <div class="alt">Don't have an account? <span id="toggleAuth">Register</span></div>
+    </div>
+  </div>
+
+  <!-- Compose modal -->
+  <div id="compose" class="modal hidden">
+    <div class="modalCard">
+      <div class="modalTitle">New Email</div>
+      <input id="to" placeholder="To (address e.g. user@citymail)" />
+      <input id="subject" placeholder="Subject" />
+      <textarea id="body" rows="8" placeholder="Message"></textarea>
+      <div class="actions">
+        <button id="saveDraft" class="btn secondary">Save Draft</button>
+        <button id="send" class="btn accent">Send</button>
+        <button id="closeCompose" class="btn secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
